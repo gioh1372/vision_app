@@ -1,0 +1,32 @@
+{
+  "samples": [
+    {
+      "id": "normal_01",
+      "image_path": "images/normal_01.jpg",
+      "ground_truth": 0,
+      "part_group": "kos01",
+      "selection_order": 1
+    },
+    {
+      "id": "normal_02",
+      "image_path": "images/normal_02.jpg",
+      "ground_truth": 0,
+      "part_group": "kos01",
+      "selection_order": 2
+    },
+    {
+      "id": "defect_01",
+      "image_path": "images/defect_01.jpg",
+      "ground_truth": 1,
+      "part_group": "kos01",
+      "selection_order": 1
+    },
+    {
+      "id": "defect_02",
+      "image_path": "images/defect_02.jpg",
+      "ground_truth": 1,
+      "part_group": "kos02",
+      "selection_order": 2
+    }
+  ]
+}

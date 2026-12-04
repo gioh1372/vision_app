@@ -1,0 +1,41 @@
+{
+  "version": "hog-brightness-v1",
+  "color_mode": "grayscale",
+  "image_size_width_height": [
+    64,
+    160
+  ],
+  "resize": "aspect-preserving letterbox, bilinear, fill=128",
+  "hog": {
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys",
+    "feature_vector": true
+  },
+  "brightness": {
+    "histogram_bins": 16,
+    "histogram_range": [
+      0,
+      256
+    ],
+    "histogram_normalization": "count / pixel_count",
+    "statistics": [
+      "mean",
+      "std",
+      "q10",
+      "q50",
+      "q90"
+    ],
+    "value_range": [
+      0,
+      255
+    ]
+  }
+}
