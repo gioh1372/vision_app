@@ -60,7 +60,8 @@
 - [x] README에 Windows PowerShell 실행·테스트와 배포 절차 기록
 - [x] 배포용 구조를 GitHub `main`에 push하고 실제 Vercel 빌드 실행
 - [x] 빌드 실패 원인(`functions.app.py`가 `/api` 함수와 불일치)을 확인하고 충돌 설정 제거
-- [ ] 수정 커밋의 Vercel 배포 성공, API 스모크 테스트, 비압축 번들 크기 확인
+- [x] 배포가 Ready여도 Framework Preset `Other`에서 FastAPI 함수가 생성되지 않아 404임을 확인하고 `fastapi` preset을 명시
+- [ ] 수정 커밋의 실제 앱 응답, API 스모크 테스트, 비압축 번들 크기 확인
 
 ## 주요 검증 결과
 

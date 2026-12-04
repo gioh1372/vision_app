@@ -40,7 +40,7 @@ KolektorSDD를 이용한 학습·평가 파이프라인과 FastAPI 웹앱을 구
 - Gemini로는 검사 결과·제품명·메모만 전송한다. 키는 브라우저 메모리에서 요청 헤더로만 사용한다.
 - `.gitignore`와 `.vercelignore`에 전체 학습 데이터 및 로컬 전용 파일 제외 규칙을 설정했다.
 - GitHub `main`에 배포 파일 구조를 반영한 커밋 `e9cdf95`를 push했다.
-- 해당 커밋의 Vercel 빌드는 `functions.app.py`가 `/api` 내부 함수를 찾지 못해 실패했다. FastAPI 루트 진입점 자동 감지와 충돌하는 설정을 제거했으며, 수정 배포 결과와 비압축 함수 번들 크기는 재검증 대기 중이다.
+- `957a262` 배포는 Ready였지만 Framework Preset이 `Other`라 FastAPI 함수 없이 배포되어 URL이 404였다. 설정에서 FastAPI 프레임워크를 명시했으며, 실제 앱 응답과 비압축 함수 번들 크기는 재검증 대기 중이다.
 - 실제 카메라 장치·권한과 실제 Gemini API 호출도 미검증이다.
 
 ## 실행
