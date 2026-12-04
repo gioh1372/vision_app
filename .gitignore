@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+data/
+artifacts/labels.csv
+artifacts/split_manifest.csv
+artifacts/training_metadata.json
+*.docx
+*.log

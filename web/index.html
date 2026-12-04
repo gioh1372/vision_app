@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f4">
+    <title>표면검사 스튜디오 | AI 품질교육</title>
+    <link rel="stylesheet" href="/styles.css?v=2">
+    <script src="/app.js?v=3" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="표면검사 스튜디오 홈">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>표면검사 <strong>스튜디오</strong></span>
+      </a>
+      <span class="topbar-tag">AI 품질교육 · 로컬 모델</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">METAL SURFACE · IMAGE CLASSIFICATION</p>
+          <h1>표면 이미지를<br><span>차분히 확인해 보세요.</span></h1>
+          <p class="hero-copy">
+            KolektorSDD 금속 표면 데이터로 직접 학습한 모델이 정상·불량을 추정합니다.
+          </p>
+        </div>
+        <aside class="notice-card">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p><strong>교육용 모델</strong><br>
+            임의 제품의 품질을 보증하거나 생산 판정을 대체하지 않습니다.
+          </p>
+        </aside>
+      </section>
+
+      <section class="status-strip" aria-live="polite">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="modelStatus">모델 상태 확인 중</span>
+        <span class="status-detail" id="modelMetrics"></span>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel inspection-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">01 / INSPECT</p>
+              <h2>이미지 검사</h2>
+            </div>
+            <span class="panel-icon" aria-hidden="true">⌕</span>
+          </div>
+
+          <div class="source-row">
+            <label class="field-label" for="sampleSelect">고정 시험 샘플</label>
+            <select id="sampleSelect">
+              <option value="">샘플을 선택하세요</option>
+            </select>
+          </div>
+
+          <label class="upload-zone" for="imageInput" id="uploadZone">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>사진을 선택하거나 여기에 놓으세요</strong>
+            <span>JPG · PNG · WEBP, 최대 4 MB</span>
+          </label>
+          <input id="imageInput" class="visually-hidden" type="file"
+                 accept="image/jpeg,image/png,image/webp">
+
+          <div class="camera-controls">
+            <button class="button button-secondary" id="cameraOpen" type="button">카메라 열기</button>
+            <button class="button button-secondary" id="cameraCapture" type="button" disabled>촬영</button>
+            <button class="button button-quiet" id="cameraClose" type="button" disabled>카메라 닫기</button>
+          </div>
+          <p class="camera-hint">카메라는 HTTPS 또는 localhost에서 사용할 수 있습니다.</p>
+          <video id="cameraVideo" class="camera-preview" playsinline autoplay muted hidden></video>
+
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <img id="imagePreview" alt="검사할 이미지 미리보기">
+            <button id="clearImage" class="clear-preview" type="button" aria-label="선택 이미지 지우기">×</button>
+          </div>
+
+          <p class="inline-message" id="inspectionMessage" role="status"></p>
+          <button class="button button-primary full-width" id="predictButton" type="button" disabled>
+            이미지 판정하기 <span aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-footnote">검사 이미지는 브라우저 메모리에서 전송 후 저장하지 않습니다.</p>
+        </section>
+
+        <section class="panel result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">02 / RESULT</p>
+              <h2>판정 결과</h2>
+            </div>
+            <span class="panel-icon" aria-hidden="true">✳</span>
+          </div>
+          <div id="emptyResult" class="empty-result">
+            <div class="result-orbit" aria-hidden="true"><span>◎</span></div>
+            <strong>검사 결과가 여기에 표시됩니다</strong>
+            <span>이미지를 선택한 뒤 판정을 시작해 주세요.</span>
+          </div>
+          <div id="resultContent" class="result-content" hidden>
+            <span class="result-kicker">MODEL ESTIMATE</span>
+            <div class="result-line">
+              <span id="resultBadge" class="result-badge">—</span>
+              <span id="resultSampleTruth" class="truth-badge" hidden></span>
+            </div>
+            <p class="result-description" id="resultDescription"></p>
+            <div class="score-card">
+              <div class="score-label">
+                <span>불량 모델 점수</span>
+                <strong id="scoreValue">—</strong>
+              </div>
+              <div class="score-track"><span id="scoreBar"></span></div>
+              <div class="score-scale">
+                <span>0.000</span><span id="thresholdValue">판정 임계값 —</span><span>1.000</span>
+              </div>
+            </div>
+            <p class="result-caveat">
+              분류기 출력 점수(0~1)이며, 정확도나 보정된 실제 불량 확률이 아닙니다.
+            </p>
+          </div>
+          <div class="metric-note" id="testMetricsNote">
+            최종 시험 지표는 저장된 고정 시험 분할에서 계산됩니다.
+          </div>
+        </section>
+      </section>
+
+      <section class="panel report-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step-label">03 / REVIEW &amp; REPORT</p>
+            <h2>검토하고 보고서로 저장</h2>
+          </div>
+          <span class="panel-icon" aria-hidden="true">▤</span>
+        </div>
+        <div class="report-grid">
+          <div class="report-inputs">
+            <label class="field-label" for="productName">제품명 <span>선택</span></label>
+            <input id="productName" type="text" maxlength="200" placeholder="예: 금속 부품 A">
+            <label class="field-label" for="inspectionNotes">검사 메모 <span>선택</span></label>
+            <textarea id="inspectionNotes" rows="4" maxlength="2000"
+                      placeholder="관찰 사항이나 현장 메모를 입력하세요."></textarea>
+            <div class="ai-key-card">
+              <div class="key-title-row">
+                <label class="field-label" for="geminiKey">Gemini API 키 <span>선택</span></label>
+                <button id="clearKey" class="text-button" type="button">키 지우기</button>
+              </div>
+              <input id="geminiKey" type="password" autocomplete="off"
+                     spellcheck="false" placeholder="직접 입력 · 저장되지 않음">
+              <p class="key-disclosure">
+                실제 AI 생성을 누르면 검사 결과·제품명·메모만 Google Gemini로 전송됩니다.
+                사진은 전송하지 않습니다. 무료 티어 입력은 Google 제품 개선에 사용될 수 있으니
+                기밀 정보를 입력하지 마세요. 요청 한도는 Google AI Studio에서 확인하세요.
+              </p>
+            </div>
+            <div class="report-actions">
+              <button id="practiceDraft" class="button button-secondary" type="button" disabled>
+                연습 초안 만들기
+              </button>
+              <button id="geminiDraft" class="button button-primary" type="button">
+                Gemini 실제 생성
+              </button>
+            </div>
+            <p class="inline-message" id="reportMessage" role="status"></p>
+          </div>
+          <div class="draft-area">
+            <div class="draft-toolbar">
+              <label class="field-label" for="draftText">초안 <span id="draftMode">생성 전</span></label>
+              <button id="downloadReport" class="button button-download" type="button" disabled>
+                Word 다운로드 ↓
+              </button>
+            </div>
+            <textarea id="draftText" class="draft-text" rows="20"
+                      placeholder="검사 결과를 먼저 얻은 다음 연습 초안 또는 Gemini 초안을 생성하세요. 내용을 검토하고 자유롭게 수정할 수 있습니다."></textarea>
+            <p class="draft-hint">다운로드 전에 초안을 확인하고 필요한 내용을 직접 수정해 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-panel" id="metricsPanel" hidden>
+        <div>
+          <p class="step-label">MODEL EVALUATION</p>
+          <h2>고정 시험 데이터 평가</h2>
+          <p>학습과 임계값 선택에 사용하지 않은 kos 그룹의 실제 추론 결과입니다.</p>
+        </div>
+        <div class="metric-grid">
+          <div><span>정확도</span><strong id="accuracyMetric">—</strong></div>
+          <div><span>불량 정밀도</span><strong id="precisionMetric">—</strong></div>
+          <div><span>불량 재현율</span><strong id="recallMetric">—</strong></div>
+          <div><span>시험 표본</span><strong id="testCountMetric">—</strong></div>
+        </div>
+        <p class="confusion-note" id="confusionMatrix"></p>
+      </section>
+    </main>
+
+    <footer>
+      <span>표면검사 스튜디오 · HOG + 밝기 특징 · Logistic Regression</span>
+      <span>교육용 모델 · 다른 제품의 품질 보증 불가</span>
+    </footer>
+  </body>
+</html>
