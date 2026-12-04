@@ -1,0 +1,11 @@
+[project]
+name = "metal-surface-inspection-training"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+description = "교육용 금속 표면 정상/불량 이미지 분류 앱"
+
+[tool.vercel]
+entrypoint = "app:app"
+
+[tool.vercel.fastapi.static]
+cdn = true
