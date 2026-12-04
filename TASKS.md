@@ -62,7 +62,8 @@
 - [x] 빌드 실패 원인(`functions.app.py`가 `/api` 함수와 불일치)을 확인하고 충돌 설정 제거
 - [x] 배포가 Ready여도 Framework Preset `Other`에서 FastAPI 함수가 생성되지 않아 404임을 확인하고 `fastapi` preset을 명시
 - [x] 런타임 로그의 `httpx` 누락을 확인하고 기존 런타임 의존성을 `pyproject.toml`에 선언
-- [ ] 수정 커밋의 실제 앱 응답, API 스모크 테스트, 비압축 번들 크기 확인
+- [x] production 홈/API 응답과 고정 샘플 이미지·모델 예측 스모크 테스트
+- [x] 실제 함수 번들 크기 52.4 MB 확인(표준 제한 500 MB 미만)
 
 ## 주요 검증 결과
 

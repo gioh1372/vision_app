@@ -40,7 +40,9 @@ KolektorSDD를 이용한 학습·평가 파이프라인과 FastAPI 웹앱을 구
 - Gemini로는 검사 결과·제품명·메모만 전송한다. 키는 브라우저 메모리에서 요청 헤더로만 사용한다.
 - `.gitignore`와 `.vercelignore`에 전체 학습 데이터 및 로컬 전용 파일 제외 규칙을 설정했다.
 - GitHub `main`에 배포 파일 구조를 반영한 커밋 `e9cdf95`를 push했다.
-- `4e45806` 배포는 FastAPI 함수까지 생성했지만, Vercel이 `pyproject.toml`만으로 의존성을 설치해 `httpx` import에 실패했다. 기존 `requirements.txt` 의존성을 `pyproject.toml`에도 선언했으며, 실제 앱 응답과 비압축 함수 번들 크기는 재검증 대기 중이다.
+- `vercel.json`에서 FastAPI 프레임워크를 지정하고, Vercel 설치에 사용되는 `pyproject.toml` 의존성을 기존 `requirements.txt`와 일치시켰다.
+- `c135615` production 배포 완료: [visionapp-murex.vercel.app](https://visionapp-murex.vercel.app/)의 홈, `/api/status`, `/api/samples` 응답이 정상이다. 고정 샘플 JPG 응답과 실제 모델 예측도 확인했다.
+- Vercel 리소스 분석에서 Python 3.13 함수 번들은 **52.4 MB**로 확인했다(표준 500 MB 미만). 정적 파일 3개가 별도로 배포됐다.
 - 실제 카메라 장치·권한과 실제 Gemini API 호출도 미검증이다.
 
 ## 실행
