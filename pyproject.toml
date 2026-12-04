@@ -3,6 +3,18 @@ name = "metal-surface-inspection-training"
 version = "0.1.0"
 requires-python = ">=3.13,<3.14"
 description = "교육용 금속 표면 정상/불량 이미지 분류 앱"
+dependencies = [
+    "fastapi==0.165.1",
+    "httpx==0.29.0",
+    "joblib==1.6.0",
+    "numpy==2.5.5",
+    "Pillow==12.3.0",
+    "python-docx==1.2.0",
+    "python-multipart==0.0.34",
+    "scikit-image==0.26.0",
+    "scikit-learn==1.9.1",
+    "uvicorn==0.55.0",
+]
 
 [tool.vercel]
 entrypoint = "app:app"
