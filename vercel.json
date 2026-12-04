@@ -1,9 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "app.py": {
-      "maxDuration": 60,
-      "excludeFiles": "{data/**,tests/**,.venv/**,artifacts/labels.csv,artifacts/split_manifest.csv,artifacts/training_metadata.json}"
-    }
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }

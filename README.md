@@ -72,8 +72,8 @@ Google 공식 문서(2026-12-04 확인)에 따르면 `gemini-3.5-flash-lite`는 
 
 1. `.\.venv\Scripts\python.exe train.py`로 모델과 배포 샘플을 생성합니다. 배포에는 `artifacts/model.joblib`, `artifacts/vision.py`, `artifacts/preprocessing.json`, `artifacts/evaluation.json`, `deployment_samples/`가 필요합니다.
 2. GitHub 저장소에 소스와 위의 배포 아티팩트만 올립니다. `.gitignore`는 `data/` 전체와 로컬 split/label/metadata를 제외합니다. `git status --ignored` 및 배포 파일 목록을 확인하고 전체 JPG/마스크가 staged가 아닌지 확인합니다.
-3. Vercel에서 GitHub 저장소를 import합니다. Python/FastAPI 자동 감지와 `pyproject.toml`의 `app:app` entrypoint를 사용합니다. 전체 학습 데이터는 `.vercelignore` 및 function `excludeFiles`에서 제외됩니다.
-4. 배포가 실제로 성공하는지 확인하고, Functions 분석 결과의 **비압축 크기 500 MB 이하**를 확인합니다. Google 문서의 Python Function 표준 제한은 500 MB이며 Hobby 최대 실행 시간은 300초입니다. `vercel.json`의 60초는 함수 설정값이며 계정별 상한을 늘리지 않습니다.
+3. Vercel에서 GitHub 저장소를 import합니다. Python/FastAPI 자동 감지와 `pyproject.toml`의 `app:app` entrypoint를 사용합니다. 전체 학습 데이터와 로컬 전용 파일은 `.vercelignore`에서 제외됩니다.
+4. 배포가 실제로 성공하는지 확인하고, Functions 분석 결과의 **비압축 크기 500 MB 이하**를 확인합니다. Python Function의 표준 비압축 번들 제한은 500 MB이며, 실제 실행 시간 한도는 Vercel 플랜 설정을 확인합니다.
 5. HTTPS 배포 URL에서 업로드·카메라 권한·모델 추론·보고서 생성 흐름을 재확인합니다. Vercel Function에는 업로드 파일을 쓰지 않으며 임시 메모리에서만 처리합니다.
 
 공식 문서:
